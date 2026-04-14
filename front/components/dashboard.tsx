@@ -22,7 +22,7 @@ const scanNavItems = [
   { title: "Full Recon", value: "recon", icon: Rocket, component: ReconForm },
 ];
 
-function AppSidebar({ activeValue, setActiveValue }: { activeValue: string; setActiveValue: (v: string) => void }) {
+export function AppSidebar({ activeValue, setActiveValue }: { activeValue: string; setActiveValue: (v: string) => void }) {
   const { state, toggleSidebar } = useSidebar();
   const isCollapsed = state === "collapsed";
 

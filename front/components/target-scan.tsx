@@ -149,7 +149,7 @@ export function TargetScan() {
           <CardTitle>Target Configuration</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-3">
             <Input
               placeholder="Enter target IP or hostname (e.g., 192.168.1.1 or example.com)"
               value={target}
@@ -158,7 +158,7 @@ export function TargetScan() {
               className="flex-1"
               disabled={isValidating}
             />
-            <Button onClick={handleValidate} disabled={!target || isValidating}>
+            <Button onClick={handleValidate} disabled={!target || isValidating} className="sm:w-auto">
               {isValidating ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -187,7 +187,7 @@ export function TargetScan() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-4">
             {scanTabs.map((scan) => {
               const scanState = scans[scan.id];
               const Icon = scan.icon;
@@ -199,7 +199,7 @@ export function TargetScan() {
                   onClick={() => runScan(scan.id)}
                   disabled={!canRunScan || scanState.status === "running"}
                 >
-                  <Icon className="h-6 w-6" />
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   <span className="text-sm font-medium">{scan.label}</span>
                   {getStatusBadge(scanState.status)}
                 </Button>
@@ -209,10 +209,10 @@ export function TargetScan() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardContent className="pt-6">
-          <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="w-full flex-wrap h-auto gap-1 bg-muted/50">
+      <Card className="h-[600px] flex flex-col">
+        <CardContent className="flex-1 overflow-hidden pt-4">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="h-full flex flex-col">
+            <TabsList className="w-full flex-wrap h-auto gap-1 bg-muted/50 overflow-x-auto">
               {scanTabs.map((scan) => {
                 const scanState = scans[scan.id];
                 const count = getResultCount(scanState.result?.results || null);
@@ -238,7 +238,7 @@ export function TargetScan() {
             {scanTabs.map((scan) => {
               const scanState = scans[scan.id];
               return (
-                <TabsContent key={scan.id} value={scan.id} className="mt-4">
+                <TabsContent key={scan.id} value={scan.id} className="mt-4 h-full overflow-auto">
                   {scanState.status === "idle" ? (
                     <div className="text-center py-8 text-muted-foreground">
                       <scan.icon className="h-12 w-12 mx-auto mb-4 opacity-50" />
@@ -256,8 +256,8 @@ export function TargetScan() {
                       <p className="text-sm text-muted-foreground">{scanState.error}</p>
                     </div>
                   ) : scanState.result ? (
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
+                    <div className="flex flex-col h-full">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-4 shrink-0">
                         <p className="text-sm text-muted-foreground">
                           {scanState.result.results.length} result{scanState.result.results.length !== 1 ? "s" : ""} found
                         </p>
@@ -269,7 +269,9 @@ export function TargetScan() {
                           Run Again
                         </Button>
                       </div>
-                      <ScanResults results={scanState.result.results} />
+                      <div className="overflow-auto flex-1 min-h-0">
+                        <ScanResults results={scanState.result.results} />
+                      </div>
                     </div>
                   ) : null}
                 </TabsContent>
