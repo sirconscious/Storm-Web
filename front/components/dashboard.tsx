@@ -12,7 +12,7 @@ import { FingerprintForm } from "@/components/scan-forms/fingerprint-form";
 import { FuzzForm } from "@/components/scan-forms/fuzz-form";
 import { ReconForm } from "@/components/scan-forms/recon-form";
 import { ScanHistory } from "@/components/scan-history";
-import { Activity, Network, Fingerprint, Search, Rocket, History, PanelLeftClose, PanelLeft } from "lucide-react";
+import { Activity, Network, Fingerprint, Search, Rocket, History, PanelLeftClose, PanelLeft, Target } from "lucide-react";
 
 const scanNavItems = [
   { title: "Port Scan", value: "port-scan", icon: Network, component: PortScanForm },
@@ -37,6 +37,20 @@ function AppSidebar({ activeValue, setActiveValue }: { activeValue: string; setA
         </div>
       </SidebarHeader>
       <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href="/target" className="w-full flex items-center gap-2">
+                    <Target className="h-4 w-4 shrink-0" />
+                    {!isCollapsed && <span>Target Scan</span>}
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
         <SidebarGroup>
           {!isCollapsed && <SidebarGroupLabel>Scan Tools</SidebarGroupLabel>}
           <SidebarGroupContent>
@@ -103,7 +117,7 @@ export function Dashboard() {
     <div className="flex min-h-screen">
       <AppSidebar activeValue={activeValue} setActiveValue={setActiveValue} />
       <main className="flex-1 min-h-screen">
-        <header className="flex items-center justify-between px-6 py-4 border-b bg-card/50 backdrop-blur-sm">
+        <header className="flex items-center justify-between w-full px-6 py-4 border-b bg-card/50 backdrop-blur-sm">
           <div className="flex items-center gap-4">
             <div>
               <h1 className="text-xl font-bold tracking-tight">Network Reconnaissance</h1>
